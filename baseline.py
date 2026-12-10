@@ -1,5 +1,6 @@
 # baseline.py: the naive version. Sends the WHOLE knowledge base every time.
 import glob, time, json
+from xmlrpc import client
 
 def load_kb():
     text = ""
@@ -16,10 +17,14 @@ KNOWLEDGE BASE:
 """
 
 def call_llm(system, user):
-    """Plug in your provider here (Claude, OpenAI, Gemini, Groq...).
-    Must return: (answer_text, input_tokens, output_tokens).
-    Most provider responses include token usage; use those numbers."""
-    raise NotImplementedError
+     response = client.messages.create(
+        model="claude-sonnet-4-20250514",  # baseline "big model"; check Anthropic docs for exact model ID & pricing
+        max_tokens=300,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+     answer_text = response.content[0].text
+     return answer_text, response.usage.input_tokens, response.usage.output_tokens
 
 def answer(question):
     kb = load_kb()
