@@ -1,0 +1,3 @@
+id: kb-009
+topic: brewing
+text: When ordering Daily Brew Coffee Beans, choose whole beans if you have a grinder, coarse grind for cold brew or French press, medium grind for pour-over or drip machines, and fine grind for moka pot or espresso.

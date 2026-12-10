@@ -1,0 +1,3 @@
+id: kb-014
+topic: orders
+text: Orders can be cancelled or have their delivery address updated only before dispatch by sharing the order number with support. Once handed to Delhivery or BlueDart with an AWB tracking link, address edits and cancellations are not guaranteed.
