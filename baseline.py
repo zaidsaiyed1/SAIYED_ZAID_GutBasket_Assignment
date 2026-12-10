@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 client = anthropic.Anthropic()
-from xmlrpc import client
 
 def load_kb():
     text = ""
@@ -22,14 +21,17 @@ KNOWLEDGE BASE:
 """
 
 def call_llm(system, user):
-     response = client.messages.create(
-        model="claude-sonnet-4-20250514",  # baseline "big model"; check Anthropic docs for exact model ID & pricing
+    response = client.messages.create(
+        model="claude-sonnet-5-5",
         max_tokens=300,
+        thinking={"type": "between_tools"},
         system=system,
         messages=[{"role": "user", "content": user}],
     )
-     answer_text = response.content[0].text
-     return answer_text, response.usage.input_tokens, response.usage.output_tokens
+    answer_text = "".join(
+        block.text for block in response.content if block.type == "text"
+    )
+    return answer_text, response.usage.input_tokens, response.usage.output_tokens
 
 def answer(question):
     kb = load_kb()
@@ -42,5 +44,6 @@ def answer(question):
 if __name__ == "__main__":
     questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]
     results = [answer(q) for q in questions]
-    json.dump(results, open("results_baseline.json", "w"), indent=2, ensure_ascii=False)
+    with open("results_baseline.json", "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")
