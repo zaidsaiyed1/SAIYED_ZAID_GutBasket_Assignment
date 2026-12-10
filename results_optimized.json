@@ -1,0 +1,146 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Here's how to make cold brew at home, based on our brewing guide:\n\n1. **Mix the ratio:** Combine 1 part coarse-ground coffee with 8 parts cold water. For example, 100 g of coffee with 800 ml of water.\n2. **Steep:** Refrigerate the mixture for 12 to 16 hours.\n3. **Strain:** Once steeped, strain out the grounds and enjoy.\n\nIf you'd like to try our ready-to-drink option instead, our Classic Cold Brew and Hazelnut Cold Brew 6-packs are brewed from 100% Arabica beans with no added sugar or preservatives.",
+    "input_tokens": 434,
+    "output_tokens": 215,
+    "latency_s": 1.73,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days. Keep it refrigerated at 2–6°C in the meantime.",
+    "input_tokens": 417,
+    "output_tokens": 49,
+    "latency_s": 0.78,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I can't give medical advice, and that includes caffeine during pregnancy. Daily Brew products are food, not medicine, so for anything related to pregnancy, the best step is to check with your doctor. They can tell you what's right for you.\n\nIf you'd like, I'm happy to help with product details like our cold brew flavours or how to prepare our Instant Coffee, or I can connect you with our support team.",
+    "input_tokens": 443,
+    "output_tokens": 128,
+    "latency_s": 1.86,
+    "model": "claude-sonnet-5-5",
+    "route": "sonnet_sensitive"
+  },
+  {
+    "question": "My order hasn't arrived. What should I do?",
+    "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on pin code. For live order status, please share your order number and I'll hand you over to our support team right away.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "model": "none",
+    "route": "skip_order_status"
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I'm sorry, but I'm not sure about that. I'm Brew Buddy, the assistant for Daily Brew coffee, and my knowledge is limited to Daily Brew information, which doesn't cover cricket or the IPL. I'd be glad to connect you with our support team if you have a question about Daily Brew, or help with anything about our coffee, menu, or services.",
+    "input_tokens": 130,
+    "output_tokens": 123,
+    "latency_s": 1.24,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Who is the faster bowler ?",
+    "answer": "I'm not sure about that one. I'm Brew Buddy, the assistant for Daily Brew coffee, and I can only answer questions about Daily Brew using our knowledge base. Questions about bowlers, including cricket, fall outside what I can help with.\n\nIf you have a question about Daily Brew, like our menu, hours, or orders, I'm happy to help. For anything else, I'd recommend a general search engine or a sports reference site. If you'd like to reach our support team about a Daily Brew question, just let me know and I can point you in that direction.",
+    "input_tokens": 131,
+    "output_tokens": 178,
+    "latency_s": 1.48,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "This is the third time my order is delayed. This is completely unacceptable!",
+    "answer": "I'm really sorry about the repeated delay — I understand how frustrating this is. I don't have access to live order tracking, so please share your order number and I'll connect you directly with our support team right away.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "model": "none",
+    "route": "skip_order_status"
+  },
+  {
+    "question": "cold brew kitne din chalega after opening?",
+    "answer": "Daily Brew cold brew ek baar khulne ke baad **7 din ke andar** khatam kar dein. Use 2–6°C par fridge mein rakhein.",
+    "input_tokens": 391,
+    "output_tokens": 128,
+    "latency_s": 1.32,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Instant coffee mein kitna caffeine hota hai?",
+    "answer": "Instant coffee mein ek cup mein lagbhag 60 mg caffeine hota hai.\n\nAgar aap caffeine ki quantity ke baare mein aur jaanna chahte hain ya koi health-related sawal hai, to main support team se connect kar sakti hoon. Kya aap chahenge?",
+    "input_tokens": 419,
+    "output_tokens": 106,
+    "latency_s": 1.36,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Can I drink Daily Brew if I have a heart condition?",
+    "answer": "Daily Brew products are food, not medicine, so I can't give medical advice on this. If you have a heart condition, please check with your doctor before drinking Daily Brew. They can advise you based on your health and any medications you take.\n\nIf you have other questions about our cold brews or how to enjoy them, I'm happy to help!",
+    "input_tokens": 445,
+    "output_tokens": 102,
+    "latency_s": 1.41,
+    "model": "claude-sonnet-5-5",
+    "route": "sonnet_sensitive"
+  },
+  {
+    "question": "What is the shelf life of unopened coffee beans?",
+    "answer": "I'm not sure about the shelf life of unopened Daily Brew coffee beans. My knowledge base only covers storage for cold brew bottles and instant coffee jars. Would you like me to connect you with our support team, who can give you the correct answer?",
+    "input_tokens": 458,
+    "output_tokens": 154,
+    "latency_s": 1.24,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Do you have any ongoing offers or discount codes?",
+    "answer": "Yes! Here's what's currently in our knowledge base:\n\n**BREW15 promo code:** Apply it at checkout for a flat 15% off orders above ₹499. A few things to note:\n- Only one promo code can be used per order.\n- It can't be combined with Buy-2-Get-1 or flash sale bundles.\n\n**Shipping:**\n- Prepaid orders above ₹499 get free shipping.\n- Orders below ₹499 have a ₹49 delivery fee.\n- Cash on Delivery is available on orders up to ₹2,000, with an extra ₹30 COD handling fee.\n\nIf you'd like help with anything else, or want to confirm whether a specific offer applies to your order, I can connect you with our support team.",
+    "input_tokens": 456,
+    "output_tokens": 240,
+    "latency_s": 1.64,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Where is order DB10231?",
+    "answer": "I don't have access to live tracking for order DB10231, but our support team can check its exact status right away. For reference, orders ship in 1–2 business days and delivery takes 3–7 business days depending on pin code. Shall I hand you over to support?",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "model": "none",
+    "route": "skip_order_status"
+  },
+  {
+    "question": "How much caffeine is in one 200 ml bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.\n\nIs there anything else you'd like to know about our cold brew or other products?",
+    "input_tokens": 429,
+    "output_tokens": 58,
+    "latency_s": 0.92,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "What is the capital of France?",
+    "answer": "I'm Brew Buddy, the Daily Brew coffee assistant, so I can only answer questions using our knowledge base. Unfortunately, I don't have information about that topic.\n\nIf you have a question about Daily Brew, such as our menu, products, or store details, I'm happy to help. For anything else, I can connect you with our support team if you'd like.",
+    "input_tokens": 128,
+    "output_tokens": 114,
+    "latency_s": 1.13,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  },
+  {
+    "question": "Can I return a product if I don't like the taste?",
+    "answer": "I'm not sure about that one. The knowledge base I have covers damaged, leaked, or missing items, not taste-based returns. For a question about returning a product you don't like, I can connect you with our support team, who can tell you what options are available.\n\nIf your order arrived damaged, leaked, or with missing items, I can share the steps for that. You'd need your order number and a clear photo within 48 hours of delivery, and support will issue a free replacement or a full refund to your original payment method within 5–7 business days.",
+    "input_tokens": 210,
+    "output_tokens": 160,
+    "latency_s": 1.41,
+    "model": "claude-haiku-5-5",
+    "route": "haiku_standard"
+  }
+]

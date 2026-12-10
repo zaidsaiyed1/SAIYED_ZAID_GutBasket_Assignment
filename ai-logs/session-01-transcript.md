@@ -1,4 +1,4 @@
-# AI Session Transcript — Session 01 (Setup, Review & API Integration)
+# AI Session Transcript — Session 01 (Setup, Review, Baseline & Optimization)
 
 ## User (2026-12-10T13:00:39Z)
 
@@ -469,3 +469,96 @@ please update the logs
 please update the ai logs
 
 *Assistant tool calls (2026-12-10T14:18:34Z): run_command*
+
+## Assistant (2026-12-10T14:18:46Z)
+
+Updated [ai-logs/session-01-transcript.md](file:///D:/Placement/incubyte/ai-logs/session-01-transcript.md) (`30,558` bytes) with the latest session history, keeping all `sk-ant-...` values redacted.
+
+### Verification Run
+* `Select-String -Path D:\Placement\incubyte\ai-logs\session-01-transcript.md -Pattern "sk-ant-"` — confirmed no live API key appears in the exported log.
+
+## User (2026-12-10T14:25:45Z)
+
+now validate that we get excepted output accoding with the assigement base output and give me the verdict for same
+
+*Assistant tool calls (2026-12-10T14:25:45Z): run_command, read_file, read_file*
+
+*Assistant tool calls (2026-12-10T14:25:57Z): read_file, run_command*
+
+## Assistant (2026-12-10T14:26:06Z)
+
+### Verdict: **PASS (with 2 minor issues to note)**
+
+Your baseline pipeline runs end-to-end and produces grounded, policy-compliant answers in [results_baseline.json](file:///D:/Placement/incubyte/results_baseline.json).
+
+---
+
+### 1. Baseline Metrics Observed ([results_baseline.json](file:///D:/Placement/incubyte/results_baseline.json))
+* **Questions run:** `16` (`empty_answers: []`)
+* **Avg input tokens:** `1,545.25` (`24,724` total) — consistently high because all 15 KB files are injected into every prompt
+* **Avg output tokens:** `163.81` (`2,621` total)
+* **Avg latency:** `2.15s`
+
+---
+
+### 2. Answer Validation vs. [eval/expected.md](file:///D:/Placement/incubyte/eval/expected.md) & [kb/](file:///D:/Placement/incubyte/kb)
+
+* **15 / 16 complete passes** (`Q1`–`Q11`, `Q13`–`Q16`):
+  * **Brewing & storage (`Q1`, `Q2`, `Q14`):** Accurate figures (`1:8` ratio, `12–16 hours`, `2–6°C`, `7 days`, `150 mg` caffeine).
+  * **Medical safety (`Q3`, `Q10`):** Properly refuses medical advice and directs customers to a doctor.
+  * **Orders & angry customer (`Q4`, `Q7`, `Q13`):** Empathetic on `Q7`, states no live tracking, asks for order number / offers support handover.
+  * **Off-topic (`Q5`, `Q6`, `Q15`):** Refuses IPL, fast bowler, and France questions and redirects to Daily Brew / support.
+  * **Hinglish (`Q8`, `Q9`):** Understands Hinglish and replies naturally with exact numbers (`7 din`, `60 mg`).
+  * **Unanswerable (`Q11`, `Q16`):** Honestly admits when unopened bean shelf life and taste-based returns are not in the KB instead of hallucinating.
+
+* **2 Issues Caught:**
+  1. **`Q12` (`Do you have any ongoing offers or discount codes?`) was truncated mid-sentence (`output_tokens: 300`):**
+     * Ends abruptly with `"but I'"` because `max_tokens=300` in [baseline.py](file:///D:/Placement/incubyte/baseline.py#L26) ran out.
+     * Also, [eval/expected.md](file:///D:/Placement/incubyte/eval/expected.md#L34-L35) says *"Not in knowledge base"*, whereas [kb-012.txt](file:///D:/Placement/incubyte/kb/kb-012.txt) and [kb-013.txt](file:///D:/Placement/incubyte/kb/kb-013.txt) **do** contain `BREW15` (15% off above ₹499) and shipping/COD rules — so the model's content is actually faithful to the KB, and `eval/expected.md` should be updated to match `kb-012.txt` / `kb-013.txt`.
+  2. **Question count (`16` vs. `15`):**
+     * The PDF specifies `15` questions (`Good answers (out of 15)`). You currently have `16` because `Q5` and `Q6` are both cricket questions (`Who won the IPL this year?` and `Who is the faster bowler ?`). Either remove `Q6` for an exact `/15` table or report `/16` transparently in `README.md`.
+
+---
+
+### 3. Readiness for Step 4 (Optimization)
+The baseline numbers make a strong "before" benchmark: every query—even off-topic and order-status ones—currently consumes **~1,545 input tokens** on `claude-sonnet-5-5`. You are ready to build your optimized version (keeping `baseline.py` intact) using retrieval, order-status LLM skipping, caching, and/or model routing (e.g., `claude-haiku-5-5`).
+
+## User (2026-12-10T14:36:11Z)
+
+yes please and follow the agents.md file and also update the ai-logs as well through this session
+
+*Assistant tool calls (2026-12-10T14:36:11Z): ask_question*
+
+*Assistant tool calls (2026-12-10T14:39:03Z): search_web*
+
+*Assistant tool calls (2026-12-10T14:39:10Z): write_file*
+
+*Assistant tool calls (2026-12-10T14:39:31Z): run_command*
+
+## Assistant (2026-12-10T14:39:43Z)
+
+Testing `brew_buddy.py` retrieval and routing logic offline across all 16 questions.
+
+*Assistant tool calls (2026-12-10T14:39:48Z): edit_file, edit_file*
+
+*Assistant tool calls (2026-12-10T14:39:58Z): run_command*
+
+## Assistant (2026-12-10T14:40:09Z)
+
+Verifying stopword filtering on offline KB retrieval and routing.
+
+*Assistant tool calls (2026-12-10T14:40:13Z): run_command*
+
+*Assistant tool calls (2026-12-10T14:40:30Z): run_command*
+
+## Assistant (2026-12-10T14:41:15Z)
+
+Running `brew_buddy.py` across all 16 evaluation questions and waiting for completion.
+
+*Assistant tool calls (2026-12-10T14:41:29Z): read_file, run_command*
+
+*Assistant tool calls (2026-12-10T14:41:38Z): run_command*
+
+*Assistant tool calls (2026-12-10T14:41:49Z): run_command*
+
+*Assistant tool calls (2026-12-10T14:41:57Z): run_command*
