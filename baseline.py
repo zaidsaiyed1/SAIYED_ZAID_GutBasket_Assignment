@@ -1,5 +1,10 @@
 # baseline.py: the naive version. Sends the WHOLE knowledge base every time.
 import glob, time, json
+import anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+client = anthropic.Anthropic()
 from xmlrpc import client
 
 def load_kb():
